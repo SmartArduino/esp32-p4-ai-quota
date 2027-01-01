@@ -54,6 +54,7 @@ Other open-source projects for the same ESPP4-A board. Most of the applications 
 - [esp32-p4-cast](https://github.com/SmartArduino/esp32-p4-cast): wireless display for Android phone mirroring, a PC screen shared from the browser, photos, and AirPlay and DLNA music
 - [esp32-p4-bambu-panel](https://github.com/SmartArduino/esp32-p4-bambu-panel): touch panel for several Bambu Lab printers
 - [esp32-p4-mijia-panel](https://github.com/SmartArduino/esp32-p4-mijia-panel): Mi Home wall panel, signed in with a QR code
+- [esp32-p4-matter-panel](https://github.com/SmartArduino/esp32-p4-matter-panel): Matter controller with a touch screen: scan a device's QR code with the camera, then control lights, blinds, climate, locks and sensors over the local network
 - [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub): smart-home hub with a built-in MQTT broker and automations
 - [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel): Home Assistant touch panel with camera streaming
 - [esp32-p4-music-player](https://github.com/SmartArduino/esp32-p4-music-player): touch-screen music terminal

@@ -100,6 +100,7 @@ bash test/preview.sh
 - [esp32-p4-cast](https://github.com/SmartArduino/esp32-p4-cast)：无线投屏接收器，支持安卓手机镜像、浏览器共享电脑屏幕、照片，以及隔空播放和 DLNA 音乐
 - [esp32-p4-bambu-panel](https://github.com/SmartArduino/esp32-p4-bambu-panel)：拓竹无线屏，查看和控制多台打印机
 - [esp32-p4-mijia-panel](https://github.com/SmartArduino/esp32-p4-mijia-panel)：米家中控屏，米家 App 扫码登录
+- [esp32-p4-matter-panel](https://github.com/SmartArduino/esp32-p4-matter-panel)：Matter 中控屏，用板上的摄像头扫码添加设备，在局域网内控制灯、窗帘、空调、门锁和传感器
 - [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub)：智能家居中枢，内置 MQTT 服务器和自动化
 - [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel)：Home Assistant 触摸面板，带摄像头推流
 - [esp32-p4-music-player](https://github.com/SmartArduino/esp32-p4-music-player)：触摸屏音乐终端
