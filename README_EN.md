@@ -8,6 +8,8 @@ A Chinese-language 854×480 touchscreen dashboard for the SmartArduino ESPP4-A D
 
 **v1.0.0 is a pre-release.** The screenshot shows demo values. The ESP-IDF build, local HTTP parser tests and LVGL simulated touch tests have passed. Physical hardware and live accounts have not been tested.
 
+**Board site:** [flash this firmware from the browser (beta)](https://p4a.doit.am/en/flash/?app=quota) · [project page](https://p4a.doit.am/en/apps/quota/) · [wiring and tutorials](https://p4a.doit.am/en/docs/)
+
 ## Windows desktop assistant
 
 [Download the standalone x64 EXE](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe) and verify the [SHA-256 checksum](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe.sha256). This build is unsigned. It includes Python and the optional Google monitoring client. The interface is in Chinese. Start it without arguments to preview demo values. It opens no listener until you click **启动服务** (start service). To connect a board, check **允许 P4-A 通过局域网连接** on a trusted LAN first. Select the advertised computer in **连接** on the display. Stop the service before changing data sources. Closing the window stops the service.

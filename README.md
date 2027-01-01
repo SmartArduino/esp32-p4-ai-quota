@@ -8,6 +8,8 @@
 
 **v1.0.0 是待上板验证的预发布版。** 上图是 LVGL 9.2.2 软件渲染结果，使用电脑助手的演示快照。套餐、费用和额度都是示例。已完成 ESP-IDF 编译、镜像检查、电脑本机回环协议测试和模拟触摸测试，尚未接入实体开发板或真实账号。
 
+**开发板资料站：** [网页烧录这个固件（测试版）](https://p4a.doit.am/flash/?app=quota) · [项目介绍](https://p4a.doit.am/apps/quota/) · [接线和上手教程](https://p4a.doit.am/docs/)
+
 ## Windows 电脑助手
 
 [下载独立 EXE](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe) · [SHA-256](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe.sha256) · [使用说明](agent/README.md)
