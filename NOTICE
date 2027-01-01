@@ -1,0 +1,26 @@
+ESPP4-A AI Quota Dashboard
+Copyright 2027 SmartArduino
+
+Unless otherwise noted this project is distributed under the Apache License,
+Version 2.0 (LICENSE).
+
+The board startup, Wi-Fi setup, build configuration, font generator, test
+harness and packaging tools are adapted from SmartArduino/esp32-p4-mijia-panel
+(9fe019ddc3485110db5b52dc7faeea84b8434974, Copyright 2026 SmartArduino,
+Apache-2.0). Its network setup is based on SmartArduino/esp32-p4-home-hub.
+This project adds network session tracking, display power control, themed
+setup screens and new firmware, testing and release targets.
+
+third_party/ESPP4-A is a separate Git submodule. See its LICENSE and NOTICE.
+The proprietary p4_wireless component is for authorized ESPP4-A hardware
+only. Its separate license applies to the unmodified driver linked in firmware.
+
+The bitmaps in main/font_cn.c and main/font_small.c are subsets of Source
+Han Sans SC Normal, Copyright 2014-2021 Adobe, licensed under the SIL Open
+Font License 1.1 (main/font_cn.LICENSE.txt). LVGL is distributed under its
+MIT license.
+
+This independent implementation references the user-visible behavior of
+KSDIY's F101S3 AI quota dashboard. No KSDIY image or executable is included.
+Product names identify their respective services or devices. This project is
+not endorsed by OpenAI, Anthropic, Google or KSDIY.

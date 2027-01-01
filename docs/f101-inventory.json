@@ -1,0 +1,254 @@
+{
+  "image": "rtos_f101s3_43_ai_quota_bf0dca635f.img",
+  "sha256": "bf0dca635f1392c5c0fd5c505d8e63398a5dc6efc14acfd951b8f364238b99ff",
+  "checksum_source": "https://ksdiy.top/f101/releases/2027-01-01/SHA256SUMS.txt",
+  "bytes": 12956672,
+  "format": "IMAGEWTY",
+  "offset_basis": "Absolute byte offsets in the IMG, not flash addresses",
+  "table_entries": 32,
+  "files": [
+    {
+      "file": "sys_config.fex",
+      "offset": "0x8400",
+      "bytes": 38326
+    },
+    {
+      "file": "config.fex",
+      "offset": "0x11c00",
+      "bytes": 20480
+    },
+    {
+      "file": "split_xxxx.fex",
+      "offset": "0x16c00",
+      "bytes": 512
+    },
+    {
+      "file": "sys_partition_nor.fex",
+      "offset": "0x17000",
+      "bytes": 1035
+    },
+    {
+      "file": "sunxi.fex",
+      "offset": "0x17800",
+      "bytes": 66
+    },
+    {
+      "file": "boot0_spinor.fex",
+      "offset": "0x17c00",
+      "bytes": 40960
+    },
+    {
+      "file": "boot0_sdcard.fex",
+      "offset": "0x21c00",
+      "bytes": 45056
+    },
+    {
+      "file": "u-boot.fex",
+      "offset": "0x2cc00",
+      "bytes": 606208
+    },
+    {
+      "file": "toc1.fex",
+      "offset": "0xc0c00",
+      "bytes": 83
+    },
+    {
+      "file": "toc0.fex",
+      "offset": "0xc1000",
+      "bytes": 83
+    },
+    {
+      "file": "fes1.fex",
+      "offset": "0xc1400",
+      "bytes": 18560
+    },
+    {
+      "file": "boot_package_nor.fex",
+      "offset": "0xc6000",
+      "bytes": 622592
+    },
+    {
+      "file": "boot_package.fex",
+      "offset": "0x15e000",
+      "bytes": 622592
+    },
+    {
+      "file": "usbtool.fex",
+      "offset": "0x1f6000",
+      "bytes": 169472
+    },
+    {
+      "file": "usbtool_crash.fex",
+      "offset": "0x21f800",
+      "bytes": 125952
+    },
+    {
+      "file": "aultools.fex",
+      "offset": "0x23e400",
+      "bytes": 195052
+    },
+    {
+      "file": "aultls32.fex",
+      "offset": "0x26e000",
+      "bytes": 178304
+    },
+    {
+      "file": "cardtool.fex",
+      "offset": "0x299c00",
+      "bytes": 277504
+    },
+    {
+      "file": "cardscript.fex",
+      "offset": "0x2dd800",
+      "bytes": 1889
+    },
+    {
+      "file": "sunxi_gpt_nor.fex",
+      "offset": "0x2de000",
+      "bytes": 8192
+    },
+    {
+      "file": "sunxi_mbr_nor.fex",
+      "offset": "0x2e0000",
+      "bytes": 16384
+    },
+    {
+      "file": "dlinfo.fex",
+      "offset": "0x2e4000",
+      "bytes": 16384
+    },
+    {
+      "file": "env.fex",
+      "offset": "0x2e8000",
+      "bytes": 4096
+    },
+    {
+      "file": "Venv.fex",
+      "offset": "0x2e9000",
+      "bytes": 4
+    },
+    {
+      "file": "env.fex",
+      "offset": "0x2e9400",
+      "bytes": 4096
+    },
+    {
+      "file": "Venv.fex",
+      "offset": "0x2ea400",
+      "bytes": 4
+    },
+    {
+      "file": "rtos_pkg_nor.fex",
+      "offset": "0x2ea800",
+      "bytes": 4816896
+    },
+    {
+      "file": "Vrtos_pkg_nor.fex",
+      "offset": "0x782800",
+      "bytes": 4
+    },
+    {
+      "file": "rtos_pkg_nor.fex",
+      "offset": "0x782c00",
+      "bytes": 4816896
+    },
+    {
+      "file": "Vrtos_pkg_nor.fex",
+      "offset": "0xc1ac00",
+      "bytes": 4
+    },
+    {
+      "file": "data_res.fex",
+      "offset": "0xc1b000",
+      "bytes": 262144
+    },
+    {
+      "file": "Vdata_res.fex",
+      "offset": "0xc5b000",
+      "bytes": 4
+    }
+  ],
+  "partitions": [
+    {
+      "name": "env",
+      "sectors": 128,
+      "bytes": 65536,
+      "file": "env.fex"
+    },
+    {
+      "name": "env-redund",
+      "sectors": 128,
+      "bytes": 65536,
+      "file": "env.fex"
+    },
+    {
+      "name": "bootA",
+      "sectors": 11264,
+      "bytes": 5767168,
+      "file": "rtos_pkg_nor.fex"
+    },
+    {
+      "name": "bootB",
+      "sectors": 11264,
+      "bytes": 5767168,
+      "file": "rtos_pkg_nor.fex"
+    },
+    {
+      "name": "res",
+      "sectors": 512,
+      "bytes": 262144,
+      "file": "data_res.fex"
+    },
+    {
+      "name": "UDISK"
+    }
+  ],
+  "identical_rtos_packages": true,
+  "rtos_package_sha256": "2bf241565e3c9446fd3ada94112698ea1f1eeeac00fbc3b384789fb1fa68dafe",
+  "first_package_entries": [
+    {
+      "name": "melis-config",
+      "offset": "0x2eac00",
+      "bytes": 20480
+    },
+    {
+      "name": "rtos",
+      "offset": "0x2efc00",
+      "bytes": 4791524
+    }
+  ],
+  "first_package_marker_offsets": {
+    "version_1_0_1": "0x524d34",
+    "display_lvgl": "0x523e28",
+    "wifi_aic8800d40l": "0x50034e",
+    "desktop_helper": "0x525d5a",
+    "provider_openai": "0x52a030",
+    "provider_anthropic": "0x52a038",
+    "provider_google": "0x52a044",
+    "default_port_8765": "0x52a1c8",
+    "connect_manually": "0x52a198",
+    "forget_host": "0x52a0e8",
+    "status_stale": "0x52a1fc",
+    "status_unconfigured": "0x52a20c",
+    "status_refreshing": "0x52a220",
+    "status_reconnecting": "0x529fcc",
+    "quota_remaining": "0x52a2ec",
+    "quota_used": "0x52a364",
+    "reset_wait_for_update": "0x52a393",
+    "beacon_prefix": "0x52a3ec",
+    "field_now": "0x52a3f8",
+    "field_tz": "0x52a3fc",
+    "field_host": "0x52a400",
+    "field_stale": "0x52a408",
+    "http_get": "0x52a4a4",
+    "http_agent": "0x52a4ce",
+    "beacon_received": "0x52a570",
+    "board_endpoint": "0x52a5bc",
+    "host_line_delimiters": "0x52a5c4",
+    "refresh_endpoint": "0x52a630",
+    "connection_recovered": "0x52a658",
+    "status_diagnostics": "0x52a754",
+    "provider_diagnostics": "0x52a7a4",
+    "meter_diagnostics": "0x52a7d0"
+  }
+}

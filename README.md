@@ -1,0 +1,89 @@
+# ESPP4-A AI 额度看板
+
+[固件与电脑助手下载](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/tag/v1.0.0) · [烧录指南](docs/FLASH.md) · [数据源配置](agent/SOURCES.md) · [F101S3 固件分析](docs/F101.md) · [English](README_EN.md)
+
+用一块 ESPP4-A 触摸屏查看 Codex、Claude Code 和 Gemini API 的用量。电脑助手在本机汇总数据，屏幕通过局域网读取。点任意卡片可以查看已用比例、剩余额度和重置倒计时。
+
+![LVGL 实际渲染的 AI 额度看板，三家剩余 66%、13%、82%，均为演示数字](docs/dashboard.png)
+
+**v1.0.0 是待上板验证的预发布版。** 上图是 LVGL 9.2.2 软件渲染结果，使用电脑助手的演示快照。套餐、费用和额度都是示例。已完成 ESP-IDF 编译、镜像检查、电脑本机回环协议测试和模拟触摸测试，尚未接入实体开发板或真实账号。
+
+## 先跑起来
+
+1. 下载 Release 中的 `ai-quota-espp4a-1.0.0.zip`，按[烧录指南](docs/FLASH.md)备份并写入配套的 **ESPP4-A DevKit v1.1、5 英寸屏、16 MB Flash**。只想看界面时，在屏幕点“连接 → 本地演示”，不需要电脑。
+2. 若要连接电脑，先退出本地演示，点右上角 Wi-Fi 图标，让屏幕与电脑进入同一个可信局域网。在解压目录用 Python 3.10+ 运行下方命令。
+
+```sh
+python agent/ai_quota_agent.py --demo --lan --host-name WORK-PC
+```
+
+3. 点“连接”，核对电脑名与 IP，点“连接发现的电脑”。如果收不到 UDP 广播，输入电脑的私网 IPv4 地址，例如 `192.168.1.20:8765`。不写端口时默认 8765。
+4. 确认屏幕显示“演示”后，用 Ctrl+C 停止助手。按[数据源配置](agent/SOURCES.md)设置所需来源，再执行以下命令。第一行只在本机查看，第二行在局域网提供数据。
+
+```sh
+python agent/ai_quota_agent.py --live --once
+python agent/ai_quota_agent.py --live --lan --host-name WORK-PC
+```
+
+## 三张卡片的数据来自哪里
+
+| 卡片 | 实际来源 | 使用限制 |
+| --- | --- | --- |
+| OpenAI | 已登录的本机 Codex CLI，通过 App Server 读取额度窗口 | 需要 CLI 及账号提供对应字段。不能反映所有 ChatGPT 功能的额度 |
+| Anthropic | Claude Code 的 `statusLine` 输出 | 需先配置导出脚本。缺少窗口或长期无更新时会隐藏数值 |
+| Google | 自己提供的请求汇总，或可选的 Cloud Monitoring 项目请求计数 | 按自定每日上限估算，不读取 Gemini App 订阅余额 |
+| 月度费用 | 自己提供的费用与可选预算 | 不自动查询账单。缺少金额时不展示费用 |
+
+也可以用 `--file` 导入自有的汇总 JSON，详见[电脑助手和协议说明](agent/README.md)。助手只向屏幕发送显示用的数字和短文本，请勿在自定义字段中放入隐私信息。
+
+- 大圆环和进度条显示**剩余**比例。请求数和费用同时显示实际用量。到达某个窗口的重置时间后隐藏该项，其他有效窗口继续显示。超过 10 分钟未更新的来源隐藏全部旧读数。
+- 屏幕大约每 10 秒读取一次助手缓存。点“刷新”请求重新采集，2 秒后复查。助手通常每分钟自动采集，手动刷新至少间隔 15 秒。电脑离线后隐藏数值，约每 5 秒重试。
+- 电源键只关闭背光，轻触屏幕唤醒。重启保留已选电脑地址和成功连接的 Wi-Fi。点“连接 → 清除电脑连接”解除绑定。
+- **只在可信局域网使用。** `--lan` 开放明文 HTTP，默认 TCP 8765，UDP 8766 用于发现。能访问端口的设备可以查看用量并请求刷新。请限制防火墙范围，勿映射公网。板端 NVS 没有加密。
+
+## 与 F101S3 的关系
+
+参考 [KSDIY AI 额度看板 1.0.1](https://ksdiy.top/f101/releases/#ai_quota) 的操作和显示方式，在 ESP-IDF 上重新实现。原版为全志 IMAGEWTY 镜像，含两个相同的 RTOS 包，不适用于 ESP32-P4。P4-A 使用独立的引导与单应用分区、ST7102 显示和 ST7123 兼容触摸，横屏 854×480。
+
+原版样本可确认电脑助手、发现信标和两个 HTTP 路径等线索，但未确认完整报文格式。请使用随包提供的 P4-AIQ/1 助手。仓库不包含原版 IMG，未验证与 F101 电脑助手互通。[分析记录及复核方法](docs/F101.md)
+
+## 从源码构建
+
+推荐 ESP-IDF v5.5.3，目标芯片 ESP32-P4 v3.1 至 v3.99。请使用递归克隆取得板级子模块。GitHub 自动生成的源码 ZIP 不包含子模块内容。第一次构建需要联网解析 ESP 组件依赖。
+
+```sh
+git clone --recurse-submodules https://github.com/SmartArduino/esp32-p4-ai-quota.git
+cd esp32-p4-ai-quota
+idf.py build
+python tools/package.py
+```
+
+如果已经克隆，运行 `git submodule update --init --recursive`。`sdkconfig.defaults` 指定了目标和屏幕配置。打包脚本核对芯片、镜像摘要和分区大小后，将烧录文件、助手、说明、许可和 SHA-256 校验清单放入 `dist/`。
+
+| 目录或文件 | 用途 |
+| --- | --- |
+| `main/board.c`、`net.c`、`wifi_ui.c` | 屏幕、背光、触摸和配网 |
+| `main/client.c`、`quota.c`、`ui.c` | 发现、轮询、时间判断、协议解析与 LVGL 看板 |
+| `agent/` | Python 助手、采集器和离线测试 |
+| `tools/`、`test/` | 打包、字体、样本复核、协议和触摸测试 |
+| `third_party/ESPP4-A` | 固定版本的板级支持与匹配模组的无线驱动 |
+
+## 复核测试
+
+```sh
+python -B -m unittest discover -s agent -v
+python tools/generate_font.py --check
+```
+
+在 Linux 或 WSL 下运行以下脚本。需要已包含 cJSON 的 ESP-IDF v5.5.3、Python 3.10+、GCC、glibc 2.38+、CMake、Ninja 和 libpng 开发包。先执行 `idf.py build` 获取 LVGL。可将 ESP-IDF 目录作为脚本第一个参数或设置 `IDF_PATH`。
+
+```sh
+bash test/protocol.sh
+bash test/preview.sh
+```
+
+协议测试通过本机 HTTP 读取两条接口，用固件的 C 解析器检查返回值并运行 ASan 和 UBSan。预览测试使用真实 LVGL、字体和界面代码，模拟网络、背光和触摸输入，生成 `docs/dashboard.png` 与 `logs/` 下的状态图。实际屏幕时序、无线链路、触摸方向和账号读数仍需实测。
+
+## 来源和许可
+
+本项目代码按 [Apache-2.0](LICENSE) 发布，例外见 [NOTICE](NOTICE)。板级和配网代码沿用 [SmartArduino ESPP4-A 中控工程](https://github.com/SmartArduino/esp32-p4-mijia-panel) 的实现。板级子模块来自 [SmartArduino/ESPP4-A](https://github.com/SmartArduino/ESPP4-A/tree/6a5090f5a6b6cb0c6c97238dc179451954e53a46)，[无线组件许可](https://github.com/SmartArduino/ESPP4-A/blob/6a5090f5a6b6cb0c6c97238dc179451954e53a46/components/p4_wireless/LICENSE)限制其仅用于授权的 ESPP4-A 模组。中文字体为思源黑体子集，见 [SIL OFL](main/font_cn.LICENSE.txt)。
