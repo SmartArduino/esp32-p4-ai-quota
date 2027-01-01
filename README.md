@@ -92,6 +92,24 @@ bash test/preview.sh
 
 协议测试通过本机 HTTP 读取两条接口，用固件的 C 解析器检查返回值并运行 ASan 和 UBSan。预览测试使用真实 LVGL、字体和界面代码，模拟网络、背光和触摸输入，生成 `docs/dashboard.png` 与 `logs/` 下的状态图。实际屏幕时序、无线链路、触摸方向和账号读数仍需实测。
 
+## 相关项目
+
+同一块 ESPP4-A 开发板上的其他开源项目。应用类项目大多刚编译通过，还没有上板测试，状态以各仓库说明为准。
+
+- [ESPP4-A](https://github.com/SmartArduino/ESPP4-A)：开发板资料、驱动和示例
+- [esp32-p4-cast](https://github.com/SmartArduino/esp32-p4-cast)：无线投屏接收器，支持安卓手机镜像、浏览器共享电脑屏幕、照片，以及隔空播放和 DLNA 音乐
+- [esp32-p4-bambu-panel](https://github.com/SmartArduino/esp32-p4-bambu-panel)：拓竹无线屏，查看和控制多台打印机
+- [esp32-p4-mijia-panel](https://github.com/SmartArduino/esp32-p4-mijia-panel)：米家中控屏，米家 App 扫码登录
+- [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub)：智能家居中枢，内置 MQTT 服务器和自动化
+- [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel)：Home Assistant 触摸面板，带摄像头推流
+- [esp32-p4-music-player](https://github.com/SmartArduino/esp32-p4-music-player)：触摸屏音乐终端
+- [esp32-p4-live-voice](https://github.com/SmartArduino/esp32-p4-live-voice)：用 OpenAI Live API 实时语音和画面对话
+- [xiaozhi-esp32-p4-a](https://github.com/SmartArduino/xiaozhi-esp32-p4-a)：小智 AI 语音助手
+- [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope)：双频 Wi-Fi 分析仪和 BLE 扫描
+- [tessera-deck](https://github.com/SmartArduino/tessera-deck/tree/espp4-a)：电脑的触摸快捷键面板，用 USB 连接
+- [PXA](https://github.com/SmartArduino/pxa-workspace)：给 ESP32 设备用的应用系统
+- [awesome-esp32-p4](https://github.com/SmartArduino/awesome-esp32-p4)：ESP32-P4 开源项目清单
+
 ## 来源和许可
 
 本项目代码按 [Apache-2.0](LICENSE) 发布，例外见 [NOTICE](NOTICE)。板级和配网代码沿用 [SmartArduino ESPP4-A 中控工程](https://github.com/SmartArduino/esp32-p4-mijia-panel) 的实现。板级子模块来自 [SmartArduino/ESPP4-A](https://github.com/SmartArduino/ESPP4-A/tree/6a5090f5a6b6cb0c6c97238dc179451954e53a46)，[无线组件许可](https://github.com/SmartArduino/ESPP4-A/blob/6a5090f5a6b6cb0c6c97238dc179451954e53a46/components/p4_wireless/LICENSE)限制其仅用于授权的 ESPP4-A 模组。中文字体为思源黑体子集，见 [SIL OFL](main/font_cn.LICENSE.txt)。

@@ -45,3 +45,21 @@ The Linux host tests in `test/protocol.sh` and `test/preview.sh` use the IDF cJS
 This is an independent ESP-IDF implementation inspired by the [F101S3 dashboard](https://ksdiy.top/f101/releases/#ai_quota). The original Allwinner image is excluded. Compatibility with the original desktop companion is unverified. Use the bundled P4-AIQ/1 companion.
 
 See [LICENSE](LICENSE) and [NOTICE](NOTICE). The proprietary [p4_wireless driver](https://github.com/SmartArduino/ESPP4-A/blob/6a5090f5a6b6cb0c6c97238dc179451954e53a46/components/p4_wireless/LICENSE) is restricted to authorized ESPP4-A hardware.
+
+## Related projects
+
+Other open-source projects for the same ESPP4-A board. Most of the applications build but have not been tested on a board yet. Each README states its status.
+
+- [ESPP4-A](https://github.com/SmartArduino/ESPP4-A): board documents, drivers and examples
+- [esp32-p4-cast](https://github.com/SmartArduino/esp32-p4-cast): wireless display for Android phone mirroring, a PC screen shared from the browser, photos, and AirPlay and DLNA music
+- [esp32-p4-bambu-panel](https://github.com/SmartArduino/esp32-p4-bambu-panel): touch panel for several Bambu Lab printers
+- [esp32-p4-mijia-panel](https://github.com/SmartArduino/esp32-p4-mijia-panel): Mi Home wall panel, signed in with a QR code
+- [esp32-p4-home-hub](https://github.com/SmartArduino/esp32-p4-home-hub): smart-home hub with a built-in MQTT broker and automations
+- [esp32-p4-ha-panel](https://github.com/SmartArduino/esp32-p4-ha-panel): Home Assistant touch panel with camera streaming
+- [esp32-p4-music-player](https://github.com/SmartArduino/esp32-p4-music-player): touch-screen music terminal
+- [esp32-p4-live-voice](https://github.com/SmartArduino/esp32-p4-live-voice): live voice and video conversation with the OpenAI Live API
+- [xiaozhi-esp32-p4-a](https://github.com/SmartArduino/xiaozhi-esp32-p4-a): XiaoZhi AI voice assistant
+- [esp32-p4-airscope](https://github.com/SmartArduino/esp32-p4-airscope): dual-band Wi-Fi analyzer and BLE scanner
+- [tessera-deck](https://github.com/SmartArduino/tessera-deck/tree/espp4-a): touch macro panel for a PC, connected over USB
+- [PXA](https://github.com/SmartArduino/pxa-workspace/blob/master/README.en.md): an app system for ESP32 devices
+- [awesome-esp32-p4](https://github.com/SmartArduino/awesome-esp32-p4): list of open-source ESP32-P4 projects
