@@ -2,7 +2,26 @@
 
 电脑负责汇总额度，屏幕只接收显示用的数字和短文字。助手使用 Python 3.10 或更高版本，演示和文件模式只需标准库。配置真实数据源可能需要相应的命令行工具或可选的 Google Cloud Monitoring 依赖，详见 [数据源说明](SOURCES.md)。
 
-## 快速试用
+## Windows 免安装版
+
+[下载 EXE，Windows x64](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe) · [SHA-256](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe.sha256)
+
+程序内置 Python、图形界面和 Google Cloud Monitoring 客户端。该版本未签名。下载后在 PowerShell 中执行 `Get-FileHash .\P4-AI-Quota-Assistant-1.0.0-windows-x64.exe -Algorithm SHA256`，与同名 `.sha256` 文件中的摘要核对。单文件程序会解压运行时，首次启动可能需要几秒钟。
+
+1. 双击打开中文窗口。默认“演示数据”只在窗口里显示示例，尚未启动网络服务。
+2. 要连接屏幕，在可信局域网勾选“允许 P4-A 通过局域网连接”，保留默认端口 8765，点击“启动服务”。只在电脑上测试时无需勾选。
+3. 在 P4-A 的“连接”页确认电脑名和 IP。默认名称是 `P4-PC`。发现失败时手动输入窗口显示的私网 IP 和端口，多个地址中选择与屏幕同网段的地址。
+4. 点击“停止服务”后可切换到“实时采集”或“导入 JSON”。配置方法见[数据来源](SOURCES.md)。切换后重新启动服务。关闭窗口会停止服务，最小化可以继续运行。
+
+EXE 保留原命令行参数。以下命令依次检查依赖、输出一次演示快照、启动局域网演示。最后一行请只在可信网络使用。`--licenses` 可输出随附许可文本。
+
+```powershell
+.\P4-AI-Quota-Assistant-1.0.0-windows-x64.exe --diagnose
+.\P4-AI-Quota-Assistant-1.0.0-windows-x64.exe --demo --once
+.\P4-AI-Quota-Assistant-1.0.0-windows-x64.exe --demo --lan --host-name WORK-PC
+```
+
+## Python 版快速试用
 
 在项目的 `agent` 目录打开终端，先看一份演示快照，再启动仅本机可用的服务。
 
@@ -82,6 +101,17 @@ python ai_quota_agent.py --file quota.json --lan
 * `providers` 顺序为 `openai`、`anthropic`、`google`。每家最多 3 个 `meters`。`status` 可取 `live`、`stale`、`missing` 或 `error`。未提供的来源自动补为 `missing`，重复或格式错误的来源标为 `error`。缺失或错误时清空该来源的数值。
 * `live` 和 `stale` 需要至少一个有效格式的计量项，以及大于 0 且不晚于电脑当前时间的 `updated`。数据超过 600 秒或所有计量项的重置时间均已到达时，状态转为 `stale`，保留原时间。`reset` 是 Unix 秒，0 表示未指定。显示端应隐藏已到重置时间的单项。
 * `used` 为已用百分比整数 0 到 100。没有百分比时填 -1 并提供非空 `value`。`plan`、`message`、`label`、`value` 的 UTF-8 字节上限依次为 47、95、39、47，`label` 必填。建议使用简短的单行文字。
+
+## 构建 Windows EXE
+
+在 Windows x64 上安装带 Tcl/Tk 的 Python 3.14，从仓库根目录执行下列 PowerShell 命令。构建只需要电脑助手代码，无需 ESP-IDF 或板级子模块。构建脚本会检查依赖版本、写入图标和版本信息、测试打包后的程序，然后在 `dist` 生成 EXE 和 SHA-256 文件。
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r tools/requirements-windows.txt
+.\.venv\Scripts\python.exe test/windows_gui.py
+.\.venv\Scripts\python.exe tools/build_windows.py
+```
 
 ## 离线测试
 

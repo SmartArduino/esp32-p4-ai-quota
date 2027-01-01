@@ -1,0 +1,18 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 0, 0, 0), prodvers=(1, 0, 0, 0),
+    mask=0x3f, flags=0, OS=0x40004, fileType=1, subtype=0, date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([StringTable('080404B0', [
+      StringStruct('CompanyName', 'SmartArduino'),
+      StringStruct('FileDescription', 'ESPP4-A AI 额度看板电脑助手'),
+      StringStruct('FileVersion', '1.0.0'),
+      StringStruct('InternalName', 'P4-AI-Quota-Assistant'),
+      StringStruct('OriginalFilename', 'P4-AI-Quota-Assistant-1.0.0-windows-x64.exe'),
+      StringStruct('ProductName', 'ESPP4-A AI Quota Assistant'),
+      StringStruct('ProductVersion', '1.0.0')
+    ])]),
+    VarFileInfo([VarStruct('Translation', [2052, 1200])])
+  ]
+)

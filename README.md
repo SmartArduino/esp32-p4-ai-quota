@@ -1,6 +1,6 @@
 # ESPP4-A AI 额度看板
 
-[固件与电脑助手下载](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/tag/v1.0.0) · [烧录指南](docs/FLASH.md) · [数据源配置](agent/SOURCES.md) · [F101S3 固件分析](docs/F101.md) · [English](README_EN.md)
+[Windows x64 电脑助手 EXE](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe) · [固件下载](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/tag/v1.0.0) · [烧录指南](docs/FLASH.md) · [数据源配置](agent/SOURCES.md) · [F101S3 固件分析](docs/F101.md) · [English](README_EN.md)
 
 用一块 ESPP4-A 触摸屏查看 Codex、Claude Code 和 Gemini API 的用量。电脑助手在本机汇总数据，屏幕通过局域网读取。点任意卡片可以查看已用比例、剩余额度和重置倒计时。
 
@@ -8,17 +8,25 @@
 
 **v1.0.0 是待上板验证的预发布版。** 上图是 LVGL 9.2.2 软件渲染结果，使用电脑助手的演示快照。套餐、费用和额度都是示例。已完成 ESP-IDF 编译、镜像检查、电脑本机回环协议测试和模拟触摸测试，尚未接入实体开发板或真实账号。
 
+## Windows 电脑助手
+
+[下载独立 EXE](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe) · [SHA-256](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe.sha256) · [使用说明](agent/README.md)
+
+双击即可运行，无需安装 Python。打开后默认显示模拟值，尚未启动服务。要连接 P4-A，请先将屏幕和电脑连到同一可信局域网，勾选“允许 P4-A 通过局域网连接”，点击“启动服务”，然后在屏幕“连接”页选择 `P4-PC`。切换来源前请先停止服务。Windows 版未签名，下载后请核对摘要。
+
+![Windows 电脑助手的演示界面](docs/windows-assistant.png)
+
 ## 先跑起来
 
 1. 下载 Release 中的 `ai-quota-espp4a-1.0.0.zip`，按[烧录指南](docs/FLASH.md)备份并写入配套的 **ESPP4-A DevKit v1.1、5 英寸屏、16 MB Flash**。只想看界面时，在屏幕点“连接 → 本地演示”，不需要电脑。
-2. 若要连接电脑，先退出本地演示，点右上角 Wi-Fi 图标，让屏幕与电脑进入同一个可信局域网。在解压目录用 Python 3.10+ 运行下方命令。
+2. 若要连接电脑，先退出本地演示，点右上角 Wi-Fi 图标，让屏幕与电脑进入同一个可信局域网。使用上面的 EXE 即可。选择 Python 版时，在解压目录用 Python 3.10+ 运行下方命令。
 
 ```sh
 python agent/ai_quota_agent.py --demo --lan --host-name WORK-PC
 ```
 
 3. 点“连接”，核对电脑名与 IP，点“连接发现的电脑”。如果收不到 UDP 广播，输入电脑的私网 IPv4 地址，例如 `192.168.1.20:8765`。不写端口时默认 8765。
-4. 确认屏幕显示“演示”后，用 Ctrl+C 停止助手。按[数据源配置](agent/SOURCES.md)设置所需来源，再执行以下命令。第一行只在本机查看，第二行在局域网提供数据。
+4. 确认屏幕显示“演示”后，点击“停止服务”或用 Ctrl+C 停止命令行助手。按[数据源配置](agent/SOURCES.md)设置所需来源，在 Windows 版选择“实时采集”并重新启动服务。命令行版执行以下命令。第一行只在本机查看，第二行在局域网提供数据。
 
 ```sh
 python agent/ai_quota_agent.py --live --once

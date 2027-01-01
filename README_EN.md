@@ -1,6 +1,6 @@
 # ESPP4-A AI Quota Dashboard
 
-[中文说明](README.md) · [Firmware and companion](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/tag/v1.0.0) · [Setup and flashing](docs/FLASH.md) · [Data sources](agent/SOURCES.md)
+[中文说明](README.md) · [Windows x64 EXE](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe) · [Firmware and companion](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/tag/v1.0.0) · [Setup and flashing](docs/FLASH.md) · [Data sources](agent/SOURCES.md)
 
 A Chinese-language 854×480 touchscreen dashboard for the SmartArduino ESPP4-A DevKit v1.1 with its 5-inch display, ST7102 LCD, ST7123-compatible touch and 16 MB flash. A Python companion collects usage on a computer. The display reads aggregates over a trusted LAN.
 
@@ -8,12 +8,16 @@ A Chinese-language 854×480 touchscreen dashboard for the SmartArduino ESPP4-A D
 
 **v1.0.0 is a pre-release.** The screenshot shows demo values. The ESP-IDF build, local HTTP parser tests and LVGL simulated touch tests have passed. Physical hardware and live accounts have not been tested.
 
+## Windows desktop assistant
+
+[Download the standalone x64 EXE](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe) and verify the [SHA-256 checksum](https://github.com/SmartArduino/esp32-p4-ai-quota/releases/download/v1.0.0/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe.sha256). This build is unsigned. It includes Python and the optional Google monitoring client. The interface is in Chinese. Start it without arguments to preview demo values. It opens no listener until you click **启动服务** (start service). To connect a board, check **允许 P4-A 通过局域网连接** on a trusted LAN first. Select the advertised computer in **连接** on the display. Stop the service before changing data sources. Closing the window stops the service.
+
 ## Quick start
 
 Back up the board before flashing. The release replaces the bootloader, partition table and app. It targets ESP32-P4 silicon revisions v3.1 to v3.99 with a single 6 MiB factory partition. Use the release ZIP with the matching ESPP4-A module only. Extract all files, verify the ZIP checksum and follow [the flash instructions](docs/FLASH.md).
 
 - Choose **连接 → 本地演示** for a self-contained demo. Tap a card for details or the power icon to turn off the backlight. Tap the display to wake it.
-- For a LAN demo, exit local demo mode and connect Wi-Fi. From the extracted directory, run the companion with Python 3.10+.
+- For a LAN demo, exit local demo mode and connect Wi-Fi. Use the EXE above or run the Python 3.10+ companion from the extracted directory.
 
 ```sh
 python agent/ai_quota_agent.py --demo --lan --host-name WORK-PC

@@ -11,6 +11,12 @@
 
 助手不解析个人登录文件，不保存原始 CLI 响应，不根据账号推测套餐名。读数为**已用百分比**，看板换算成剩余百分比。超过 600 秒未更新的快照显示过期。窗口到达重置时刻后，助手等待新数据，不推算下一周期的用量。
 
+## Windows EXE
+
+Windows 电脑助手内置 Python、Google Cloud Monitoring 客户端及其时区数据，可跳过下方的 Python 依赖安装步骤。Codex CLI、Claude Code 和 Google 授权仍需按实际使用的数据源配置。启动前请确认相应工具可用，在窗口选择“实时采集”即可。
+
+若使用 EXE 导出 Claude Code 状态行，可以将下方 JSON 示例里的 `command` 替换为 `C:/Tools/P4-AI-Quota-Assistant-1.0.0-windows-x64.exe claude`，请按实际位置修改路径。路径含空格时需在 JSON 中转义路径两侧的引号。单文件 EXE 每次都会启动运行环境，频繁更新状态行时可优先使用下方的 Python 脚本。
+
 ## 数据目录
 
 默认目录是 Windows 的 `%USERPROFILE%\.p4-ai-quota\` 或 Linux、macOS 的 `~/.p4-ai-quota/`。可通过 `P4_QUOTA_DIR` 指定绝对路径。启用 Claude Code 时，确保状态行脚本和助手使用同一目录。请将这些文件留在本机用户目录中，避免放入仓库。助手不会自动修改任何 CLI 设置。
